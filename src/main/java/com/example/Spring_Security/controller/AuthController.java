@@ -21,11 +21,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.Spring_Security.dto.request.JwtRequest;
 import com.example.Spring_Security.dto.request.UserDtoRequest;
+import com.example.Spring_Security.dto.response.ApiResponse;
 import com.example.Spring_Security.dto.response.JwtResponse;
 import com.example.Spring_Security.dto.response.UserResponseDto;
 import com.example.Spring_Security.exception.BadApiRequestException;
 import com.example.Spring_Security.security.JwtHelper;
 import com.example.Spring_Security.services.UserService;
+
+import jakarta.validation.Valid;
 
 
 @RestController
@@ -68,6 +71,14 @@ public class AuthController {
 		}
 
 	}
+	
+	 //create
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<UserResponseDto>> createUser(@Valid @RequestBody UserDtoRequest userDto) {
+        
+        
+        return ResponseEntity.status(201).body(userService.createUser(userDto));
+    }
 
 	@GetMapping("/current")
 	public ResponseEntity<UserDtoRequest> getCurrentUser(Principal principal) {

@@ -42,13 +42,7 @@ public class UserController {
         this.passwordEncoder = passwordEncoder;
     }
 
-    //create
-    @PostMapping
-    public ResponseEntity<ApiResponse<UserResponseDto>> createUser(@Valid @RequestBody UserDtoRequest userDto) {
-        
-        
-        return ResponseEntity.status(201).body(userService.createUser(userDto));
-    }
+   
 
     //update
     @PutMapping("/{userId}")

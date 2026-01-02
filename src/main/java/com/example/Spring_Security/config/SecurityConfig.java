@@ -76,7 +76,7 @@ public class SecurityConfig {
 
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests((auth)-> auth.requestMatchers("/auth/login").permitAll()
+                .authorizeHttpRequests((auth)-> auth.requestMatchers("/auth/**").permitAll()
                         .requestMatchers(HttpMethod.POST,"/users")
                         .permitAll()
                         .requestMatchers(HttpMethod.PUT,"/users/{email}")
